@@ -44,8 +44,15 @@ def parse(raw, name, upstream=False):
 def fetch(url):
     if not re.fullmatch(r"https://raw\.githubusercontent\.com/(?:forecho/broker-rules/main|blackmatrix7/ios_rule_script/master)/rule/Surge/([A-Za-z]+/)?[A-Za-z]+\.list",url):
         raise ValueError("Unexpected source URL")
-    raw = subprocess.check_output(["curl","-q","-fsS","--max-time","25","--retry","3","--max-filesize","1000000",url])
-    return raw.decode("utf-8-sig")
+    org, repo, ref, path = url.split("/", 3)[3].split("/", 3)
+    api = f"https://api.github.com/repos/{org}/{repo}/contents/{path}?ref={ref}"
+    for endpoint in (url, api):
+        response = subprocess.run(["curl","-q","-fsS","--max-time","15","--retry","1",
+            "--retry-max-time","20","--max-filesize","1000000",
+            "-H","Accept: application/vnd.github.raw+json",endpoint],stdout=subprocess.PIPE)
+        if not response.returncode and response.stdout.strip():
+            return response.stdout.decode("utf-8-sig")
+    raise RuntimeError("Both GitHub endpoints failed for " + path)
 
 def build(refresh):
     result = {}
