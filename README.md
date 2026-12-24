@@ -1,38 +1,22 @@
 # Surge Rules
 
-按业务管理 Surge 规则。策略、节点、DNS 和设备配置由本机管理，仓库只提供匹配条件。
+按服务分类的 Surge 匹配规则。见[规则目录与数量](lists/README.md)。列表不指定出口，分类仅用于匹配，不代表个人使用记录。
 
-| 规则集 | 内容 | 建议策略 |
-| --- | --- | --- |
-| Download | 软件、模型、生成视频 | Download |
-| AI | 对话、开发、模型 API | AI |
-| Download-GitHub | GitHub 通用下载，放在 AI 之后 | Download |
-| Finance-US | 美国银行与信用卡 | Finance |
-| FinTech | 支付、钱包、汇款平台 | Finance |
-| Finance-HK | 香港银行候选规则，默认不接入 | 由本机选定 |
-| Broker | 券商、交易及行情 | Broker |
-| Crypto | 数字资产平台 | Crypto |
-| WiFi-Calling | 运营商网关及通话网段 | Wi-Fi Calling |
-| Direct-CN | 国内服务选集 | DIRECT |
-| Download-Regional | 软件更新、游戏、软件包及镜像 | 国内直连之后使用 Download |
+## 订阅
+
+将以下示例放入配置的 `[Rule]` 段，替换示例策略名为已定义的策略。公开列表可直接读取，无需访问令牌。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/AI.list,AI,update-interval=86400
+```
+
+其他分类可替换文件名和策略名。精确例外应放在宽泛规则之前。为避免父域覆盖专用下载、Copilot 等规则，建议按 Download、AI、Download-GitHub 的顺序引入。Download-Regional 可放在国内直连之后、FINAL 之前。
 
 ## 维护
 
 编辑 `src/` 中的本地补充规则。运行 `python3 tools/build.py --refresh` 拉取 sources.json 里的公开上游，合并并去重，最后用 `python3 tools/build.py` 离线检查。需要 Python 3.9 以上和 curl。
 
 GitHub Actions 在北京时间每天 03:27、主分支的输入文件变化或手动触发时运行。仅当所有检查通过且列表发生变化时，才提交 lists 目录。若 Actions 写权限受限，请查看任务日志。上游失败、规则格式异常、精确冲突或大幅变更时保留上一版，检查差异后再处理。域名父子关系和应用行为还需在 Surge 验证。
-
-## 接入顺序
-
-私有仓库需要先经认证同步到本地。不要将访问令牌写入订阅 URL 或配置文件。列表安装到配置旁的 lists 目录后，可按下面的形式引用。
-
-```ini
-RULE-SET,lists/Finance-US.list,Finance,extended-matching
-RULE-SET,lists/FinTech.list,Finance,extended-matching
-RULE-SET,lists/Broker.list,Broker,extended-matching
-```
-
-先保留本机的精确例外。Copilot 和视频下载等专属规则优先于 GitHub、OpenAI 等父域。请按 Download、AI、Download-GitHub 的顺序加载，防止父域抢先匹配。苹果智能、Steam、通用媒体、共享地址和设备专用规则继续由本机配置管理。Download-Regional 放在国内直连和局域网保护之后、FINAL 之前。Wi-Fi Calling 另需本机 DNS 配置。
 
 ## 上游
 
