@@ -11,5 +11,6 @@
 !tools/build.py
 !lists/
 !lists/*.list
+!lists/README.md
 !src/
 !src/*.list

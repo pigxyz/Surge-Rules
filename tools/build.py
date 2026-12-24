@@ -105,6 +105,13 @@ def build(refresh):
                 header+="# Adapted from "+url+" (see licenses/)\n"
             (out/(name+".list")).write_text(header+"\n".join(rules)+"\n")
 
+    if refresh:
+        rows = ["# 规则集目录", "", "按建议匹配顺序排列。香港银行按需启用，区域下载放在国内直连之后。", "",
+                "| 规则集 | 规则数 |", "| --- | ---: |"]
+        rows.extend(f"| [{name}.list]({name}.list) | {len(result[name])} |" for name in order)
+        rows.append(f"| **合计** | **{sum(map(len, result.values()))}** |")
+        (out/"README.md").write_text("\n".join(rows)+"\n")
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--refresh",action="store_true")
