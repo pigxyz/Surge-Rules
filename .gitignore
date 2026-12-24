@@ -1,0 +1,15 @@
+*
+!.gitignore
+!README.md
+!sources.json
+!.github/
+!.github/workflows/
+!.github/workflows/refresh.yml
+!licenses/
+!licenses/*.txt
+!tools/
+!tools/build.py
+!lists/
+!lists/*.list
+!src/
+!src/*.list

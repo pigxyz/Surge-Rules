@@ -1,0 +1,36 @@
+name: Refresh Surge lists
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 19 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tools/build.py'
+      - 'sources.json'
+      - '.github/workflows/refresh.yml'
+permissions:
+  contents: write
+concurrency:
+  group: lists-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify
+        run: |
+          python3 tools/build.py --refresh
+          python3 tools/build.py
+      - name: Commit only validated lists
+        run: |
+          git add -- lists/*.list
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Surge lists'
+          git push origin HEAD:main
