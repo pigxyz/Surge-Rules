@@ -94,6 +94,9 @@ def build(refresh):
               "schwab.com":"Broker","ibkr.com":"Broker","hsbc.com.hk":"Finance-HK","deepseek.com":"Direct-CN",
               "okx.com":"Crypto","claude.ai":"AI","chatgpt.com":"AI","muse.ai":"AI","gemini.google.com":"AI",
               "videos.openai.com":"Download","assets1.xboxlive.com":"Download-Regional","pub.3gppnetwork.org":"WiFi-Calling"}
+    expected.update(dict.fromkeys("interactivebrokers.hk ibkr.com.hk".split(), "Broker"))
+    expected.update(dict.fromkeys(("icbcasia.com antbank.hk antbank.mo bankcomm.com.mo "
+                                   "bankcomm.com.tw alipay.hk wechatpay.com.hk").split(), "Finance-HK"))
     for host,name in expected.items():
         if owners.get(host)!=name:
             raise ValueError("Missing mapping for "+host)
