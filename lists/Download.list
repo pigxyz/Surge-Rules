@@ -14,14 +14,8 @@ DOMAIN,osrecovery.apple.com
 DOMAIN,aod.itunes.apple.com
 DOMAIN-SUFFIX,npmjs.org
 DOMAIN-SUFFIX,npmjs.com
-DOMAIN,huggingface.co
-DOMAIN,cdn-lfs.huggingface.co
-DOMAIN,cdn-lfs.hf.co
-DOMAIN,cdn-lfs-us-1.hf.co
-DOMAIN,cdn-lfs-eu-1.hf.co
-DOMAIN-SUFFIX,cdn.hf.co
-DOMAIN-SUFFIX,xethub.hf.co
-DOMAIN-SUFFIX,xethub-eu.hf.co
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
 DOMAIN,registry.ollama.ai
 DOMAIN,registry.ollama.com
 DOMAIN,dd20bb891979d25aebc8bec07b2b3bbc.r2.cloudflarestorage.com

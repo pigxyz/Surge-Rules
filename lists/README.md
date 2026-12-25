@@ -4,7 +4,7 @@
 
 | 规则集 | 规则数 |
 | --- | ---: |
-| [Download.list](Download.list) | 31 |
+| [Download.list](Download.list) | 25 |
 | [AI.list](AI.list) | 88 |
 | [Download-GitHub.list](Download-GitHub.list) | 4 |
 | [Finance-US.list](Finance-US.list) | 30 |
@@ -15,4 +15,4 @@
 | [WiFi-Calling.list](WiFi-Calling.list) | 5 |
 | [Direct-CN.list](Direct-CN.list) | 18 |
 | [Download-Regional.list](Download-Regional.list) | 31 |
-| **合计** | **496** |
+| **合计** | **490** |
