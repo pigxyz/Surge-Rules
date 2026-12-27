@@ -11,8 +11,8 @@
 | [Finance-HK.list](Finance-HK.list) | 15 |
 | [FinTech.list](FinTech.list) | 14 |
 | [Broker.list](Broker.list) | 200 |
-| [Crypto.list](Crypto.list) | 70 |
+| [Crypto.list](Crypto.list) | 76 |
 | [WiFi-Calling.list](WiFi-Calling.list) | 5 |
 | [Direct-CN.list](Direct-CN.list) | 18 |
 | [Download-Regional.list](Download-Regional.list) | 31 |
-| **合计** | **500** |
+| **合计** | **506** |
