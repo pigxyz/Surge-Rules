@@ -1,6 +1,6 @@
 # 规则集目录
 
-按建议匹配顺序排列。Binance 优先于 Crypto，两份列表有重叠，合计按文件计数。香港银行按需启用，区域下载放在国内直连之后。
+按建议匹配顺序排列。币安单独订阅 Binance.list，其他交易所订阅 Crypto.list。香港银行按需启用，区域下载放在国内直连之后。
 
 | 规则集 | 规则数 |
 | --- | ---: |
@@ -12,8 +12,8 @@
 | [FinTech.list](FinTech.list) | 14 |
 | [Broker.list](Broker.list) | 200 |
 | [Binance.list](Binance.list) | 66 |
-| [Crypto.list](Crypto.list) | 76 |
+| [Crypto.list](Crypto.list) | 26 |
 | [WiFi-Calling.list](WiFi-Calling.list) | 5 |
 | [Direct-CN.list](Direct-CN.list) | 18 |
 | [Download-Regional.list](Download-Regional.list) | 31 |
-| **合计** | **572** |
+| **合计** | **522** |

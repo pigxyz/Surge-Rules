@@ -55,6 +55,8 @@ def fetch(url):
     raise RuntimeError("Both GitHub endpoints failed for " + path)
 
 def build(refresh):
+    if set(sources["Binance"]) & set(sources["Crypto"]):
+        raise ValueError("Binance and Crypto must not share upstream lists")
     result = {}
     for name in categories:
         manual = parse((root/"src"/(name+".list")).read_text(),name)
@@ -77,9 +79,6 @@ def build(refresh):
     for name, rules in result.items():
         for line in rules:
             value=line.split(",")[1]
-            # Crypto retains its original Binance entries for existing subscribers.
-            if name == "Crypto" and owners.get(value) == "Binance" and line in result["Binance"]:
-                continue
             if value in owners and owners[value]!=name:
                 raise ValueError("Cross-list conflict: "+value)
             owners[value]=name
@@ -113,7 +112,7 @@ def build(refresh):
             (out/(name+".list")).write_text(header+"\n".join(rules)+"\n")
 
     if refresh:
-        rows = ["# 规则集目录", "", "按建议匹配顺序排列。Binance 优先于 Crypto，两份列表有重叠，合计按文件计数。香港银行按需启用，区域下载放在国内直连之后。", "",
+        rows = ["# 规则集目录", "", "按建议匹配顺序排列。币安单独订阅 Binance.list，其他交易所订阅 Crypto.list。香港银行按需启用，区域下载放在国内直连之后。", "",
                 "| 规则集 | 规则数 |", "| --- | ---: |"]
         rows.extend(f"| [{name}.list]({name}.list) | {len(result[name])} |" for name in order)
         rows.append(f"| **合计** | **{sum(map(len, result.values()))}** |")

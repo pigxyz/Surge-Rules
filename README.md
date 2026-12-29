@@ -14,10 +14,11 @@ RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/AI.list
 
 ## 币安独立订阅
 
-将 [Binance.list](lists/Binance.list) 放在 Crypto、通用代理及国内直连规则之前。示例中的 Crypto 需在本机定义。列表只提供匹配条件，出口由本机策略决定。原 Crypto.list 仍保留已有的币安条目，兼容单独订阅它的用户。
+将 [Binance.list](lists/Binance.list) 放在 Crypto、通用代理及国内直连规则之前。示例中的 Crypto 需在本机定义。列表只提供匹配条件，出口由本机策略决定。币安规则已从 [Crypto.list](lists/Crypto.list) 移至 Binance.list。需要覆盖币安和其他交易所时，请同时订阅以下两份列表。构建时会检查两者是否共用上游或包含重复条目，发现冲突时停止发布。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Binance.list,Crypto,update-interval=86400,extended-matching
+RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Crypto.list,Crypto,update-interval=86400,extended-matching
 ```
 
 清单包含地区站点、静态资源、部分辅助服务和单个 IPv4 地址。云地址可能共享或重新分配。收录仅表示分流范围，不证明域名或地址归属。共享验证、统计和错误上报服务不按整站收录。对照来源包括 [elianokk](https://github.com/elianokk/ruleset/blob/main/Surge/Binance.list) 和 [zydou](https://github.com/zydou/domain-list-community-converter/blob/surge-rule-set/binance.txt)，本地补充保存在 src/Binance.list。
