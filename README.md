@@ -14,11 +14,11 @@ RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/AI.list
 
 ## 币安独立订阅
 
-将 [Binance.list](lists/Binance.list) 放在 Crypto、通用代理及国内直连规则之前。示例中的 Crypto 需在本机定义。列表只提供匹配条件，出口由本机策略决定。币安规则已从 [Crypto.list](lists/Crypto.list) 移至 Binance.list。需要覆盖币安和其他交易所时，请同时订阅以下两份列表。构建时会检查两者是否共用上游或包含重复条目，发现冲突时停止发布。
+将 [Binance.list](lists/Binance.list) 放在 Crypto、通用代理及国内直连规则之前。示例使用内置 DIRECT，按需替换。列表只提供匹配条件，出口由本机策略决定。币安规则已从 [Crypto.list](lists/Crypto.list) 移至 Binance.list。需要覆盖币安和其他交易所时，请同时订阅以下两份列表。构建时会检查两者是否共用上游或包含重复条目，发现冲突时停止发布。
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Binance.list,Crypto,update-interval=86400,extended-matching
-RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Crypto.list,Crypto,update-interval=86400,extended-matching
+RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Binance.list,DIRECT,update-interval=86400,extended-matching
+RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Crypto.list,DIRECT,update-interval=86400,extended-matching
 ```
 
 清单包含地区站点、静态资源、部分辅助服务和单个 IPv4 地址。云地址可能共享或重新分配。收录仅表示分流范围，不证明域名或地址归属。共享验证、统计和错误上报服务不按整站收录。对照来源包括 [elianokk](https://github.com/elianokk/ruleset/blob/main/Surge/Binance.list) 和 [zydou](https://github.com/zydou/domain-list-community-converter/blob/surge-rule-set/binance.txt)，本地补充保存在 src/Binance.list。
@@ -32,7 +32,7 @@ GitHub Actions 在北京时间每天 03:27、主分支的输入文件变化或�
 ## 上游
 
 - [forecho/broker-rules](https://github.com/forecho/broker-rules) 的 Broker.list，按 AGPL-3.0 保留上游许可。见 licenses/forecho.txt。
-- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Claude、Anthropic、Gemini、Binance 和 OKX 列表，按 GPL-2.0 保留上游许可。见 licenses/blackmatrix7.txt。上游归档后自动检查可能没有变化。
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 仅作为历史条目的来源说明，保留 licenses/blackmatrix7.txt。自动构建已停止访问该项目。
 
 合并时过滤部分共享域名和宽泛关键词，分开银行与券商规则。来源地址见 sources.json，改动见构建脚本和 Git 历史。域名命中不代表网站可信或账户已验证。
 
@@ -52,3 +52,12 @@ GitHub Actions 在北京时间每天 03:27、主分支的输入文件变化或�
 - [GitHub Meta](https://api.github.com/meta) 提供网站、Git、API、Pages 和 Packages 的 IPv4 范围，构建时刷新。避免收录 Actions 运行器和整个云平台。Copilot 与其他服务可能共用网络，优先使用域名分流。
 - Google 的审核范围交叉核对 [goog.json](https://www.gstatic.com/ipranges/goog.json)、[cloud.json](https://www.gstatic.com/ipranges/cloud.json) 和公开路由。每次构建重新检查已选前缀，不包含公共 DNS 网段。其他静态 IPv4 数据根据 [RIPEstat](https://stat.ripe.net/) 对照 AS13414、AS35995、AS63179、AS19679、AS38631 的公告，由维护者复核后更新 src。名单不能证明单个 IP 上只有一个服务。
 - 保留已使用的服务域名，参考 [Dropbox 官方域名](https://help.dropbox.com/security/official-domains) 和 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) 历史清单。未采用覆盖其他平台的宽泛关键词。使用 `python3 tools/check_services.py` 可单独复核服务边界。
+
+
+## 服务分类与维护范围
+
+- [sources.json](sources.json) 记录即时通讯、社交、媒体、游戏平台、Apple、交易所与 AI 服务的来源。按 [MetaCubeX](https://github.com/MetaCubeX/meta-rules-dat) 分类读取，转换规则见 [tools/routes.py](tools/routes.py)，许可证见 [licenses/MetaCubeX.txt](licenses/MetaCubeX.txt)。Truth Social 与咪咕从分类合集按明确的服务域名筛选，不会引入整个合集。
+- ChatGPT 语音按 [OpenAI 公布的地址](https://openai.com/chatgpt-voice.json) 更新具体 IPv4 地址。Telegram 参考 [服务商的 CIDR 文件](https://core.telegram.org/resources/cidr.txt)，Facebook 交叉核对公开网络公告。Steam、Apple 等已有网段保留在 src 中，新增地址需复核。兼容性检查涵盖 [Apple 企业网络文档](https://support.apple.com/en-us/101555) 和 [OpenAI 网络说明](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)。共享云平台不按整个后缀或运营商地址池收录。
+- Finance-HK 包含香港及澳门地区的银行和支付域名，与 Finance-US、FinTech、Broker、WiFi-Calling 分开。香港银行参考 [HKBank](https://github.com/pigxyz/bank-rules/blob/main/rule/Surge/HKBank.list)。同一机构不同国家或业务可能共用域名。
+- 建议先匹配专用站点，再匹配宽泛列表。Binance 与 Crypto 在 GitHub 之前，Download、AI 在 Download-GitHub 之前，Instagram 在 Facebook 之前，YouTube 在 Google 之前。Apple 智能与专用代理可在 Apple_All_No_Resolve 之前单独处理。LinkedIn 包括登录、短链接、地区站点、静态资源及内容分发主机。
+- 构建会核对重要主机、禁止未审核的广域规则、检查新增地址格式与大幅增减。构建失败时自动发布流程不会提交新列表。清单不保证某个网站或账户的可用性。

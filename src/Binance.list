@@ -1,4 +1,4 @@
-# Binance service domains and supplemental endpoints
+# Reviewed service entries. See README for sources.
 DOMAIN-SUFFIX,binance.com
 DOMAIN-SUFFIX,binance.cloud
 DOMAIN-SUFFIX,bnbstatic.com
@@ -57,7 +57,6 @@ DOMAIN-SUFFIX,bnbchain.org
 DOMAIN-SUFFIX,trbinance.com
 DOMAIN-SUFFIX,appsflayer.com
 DOMAIN-SUFFIX,binance.click
-# Individual shared cloud endpoints. Review periodically.
 IP-CIDR,111.230.168.16/32,no-resolve
 IP-CIDR,120.24.233.110/32,no-resolve
 IP-CIDR,39.96.16.38/32,no-resolve
@@ -66,3 +65,6 @@ IP-CIDR,8.133.231.173/32,no-resolve
 IP-CIDR,43.139.115.210/32,no-resolve
 IP-CIDR,81.71.41.114/32,no-resolve
 IP-CIDR,139.196.92.26/32,no-resolve
+DOMAIN,static.qa1fdg.net
+DOMAIN,chat-wss.yshyqxx.com
+DOMAIN,bnliveplay-ag.bblivestream.com

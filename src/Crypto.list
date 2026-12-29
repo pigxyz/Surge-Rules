@@ -1,3 +1,4 @@
+# Reviewed service entries. See README for sources.
 DOMAIN-SUFFIX,bybit.com
 DOMAIN-SUFFIX,bytick.com
 DOMAIN-SUFFIX,bybit.eu
@@ -21,3 +22,27 @@ DOMAIN-SUFFIX,crypto.com
 DOMAIN-SUFFIX,htx.com
 DOMAIN-SUFFIX,huobi.pro
 DOMAIN-SUFFIX,hbdm.com
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,huobi.co
+DOMAIN-SUFFIX,huobi.li
+DOMAIN-SUFFIX,huobi.info
+DOMAIN-SUFFIX,huobipro.com
+DOMAIN-SUFFIX,bitfinex.com
+DOMAIN-SUFFIX,bithumb.com
+DOMAIN-SUFFIX,bitmex.com
+DOMAIN-SUFFIX,coinex.com
+DOMAIN-SUFFIX,lbank.info
+DOMAIN-SUFFIX,poloniex.com
+DOMAIN-SUFFIX,upbit.com
+DOMAIN-SUFFIX,bitstamp.net
+DOMAIN-SUFFIX,mexc.com
+DOMAIN-SUFFIX,bingx.com
+DOMAIN-SUFFIX,pionex.com
+DOMAIN-SUFFIX,gemini.com
+DOMAIN-SUFFIX,bitflyer.com
+DOMAIN-SUFFIX,bitmart.com
+DOMAIN-SUFFIX,kucoin.com
+DOMAIN-SUFFIX,gate.io
+DOMAIN-SUFFIX,huobi.com

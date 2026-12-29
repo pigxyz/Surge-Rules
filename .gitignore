@@ -17,3 +17,4 @@
 
 !tools/services.py
 !tools/check_services.py
+!tools/routes.py
