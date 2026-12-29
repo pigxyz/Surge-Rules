@@ -12,6 +12,16 @@ RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/AI.list
 
 其他分类可替换文件名和策略名。精确例外应放在宽泛规则之前。为避免父域覆盖专用下载、Copilot 等规则，建议按 Download、AI、Download-GitHub 的顺序引入。Download-Regional 可放在国内直连之后、FINAL 之前。
 
+## 币安独立订阅
+
+将 [Binance.list](lists/Binance.list) 放在 Crypto、通用代理及国内直连规则之前。示例中的 Crypto 需在本机定义。列表只提供匹配条件，出口由本机策略决定。原 Crypto.list 仍保留已有的币安条目，兼容单独订阅它的用户。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/pigxyz/Surge-Rules/main/lists/Binance.list,Crypto,update-interval=86400,extended-matching
+```
+
+清单包含地区站点、静态资源、部分辅助服务和单个 IPv4 地址。云地址可能共享或重新分配。收录仅表示分流范围，不证明域名或地址归属。共享验证、统计和错误上报服务不按整站收录。对照来源包括 [elianokk](https://github.com/elianokk/ruleset/blob/main/Surge/Binance.list) 和 [zydou](https://github.com/zydou/domain-list-community-converter/blob/surge-rule-set/binance.txt)，本地补充保存在 src/Binance.list。
+
 ## 维护
 
 编辑 `src/` 中的本地补充规则。运行 `python3 tools/build.py --refresh` 拉取 sources.json 里的公开上游，合并并去重，最后用 `python3 tools/build.py` 离线检查。需要 Python 3.9 以上和 curl。

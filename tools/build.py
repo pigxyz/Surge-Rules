@@ -4,7 +4,7 @@ import argparse, ipaddress, json, re, subprocess
 
 root = Path(__file__).resolve().parents[1]
 out = root / "lists"
-categories = "AI Finance-US Finance-HK FinTech Broker Crypto Download Download-GitHub Download-Regional WiFi-Calling Direct-CN".split()
+categories = "AI Finance-US Finance-HK FinTech Broker Binance Crypto Download Download-GitHub Download-Regional WiFi-Calling Direct-CN".split()
 sources = json.loads((root / "sources.json").read_text())
 # Avoid shared endpoints, broad keywords and cross-category conflicts.
 skip = {"Broker": {"schwabbank.com", "shortconn.im.qcloud.com", "shortconnv6.im.qcloud.com",
@@ -77,12 +77,15 @@ def build(refresh):
     for name, rules in result.items():
         for line in rules:
             value=line.split(",")[1]
+            # Crypto retains its original Binance entries for existing subscribers.
+            if name == "Crypto" and owners.get(value) == "Binance" and line in result["Binance"]:
+                continue
             if value in owners and owners[value]!=name:
                 raise ValueError("Cross-list conflict: "+value)
             owners[value]=name
     # A child override must precede a parent rule in another file.
     order = ["Download", "AI", "Download-GitHub", "Finance-US", "Finance-HK", "FinTech",
-             "Broker", "Crypto", "WiFi-Calling", "Direct-CN", "Download-Regional"]
+             "Broker", "Binance", "Crypto", "WiFi-Calling", "Direct-CN", "Download-Regional"]
     for name, rules in result.items():
         for line in rules:
             kind, value = line.split(",")[:2]
@@ -97,6 +100,7 @@ def build(refresh):
     expected.update(dict.fromkeys("interactivebrokers.hk ibkr.com.hk".split(), "Broker"))
     expected.update(dict.fromkeys(("icbcasia.com antbank.hk antbank.mo bankcomm.com.mo "
                                    "bankcomm.com.tw alipay.hk wechatpay.com.hk").split(), "Finance-HK"))
+    expected.update(dict.fromkeys("binance.com binance.info bnbchain.org appsflayer.com www.qa1fdg.net".split(), "Binance"))
     for host,name in expected.items():
         if owners.get(host)!=name:
             raise ValueError("Missing mapping for "+host)
@@ -109,7 +113,7 @@ def build(refresh):
             (out/(name+".list")).write_text(header+"\n".join(rules)+"\n")
 
     if refresh:
-        rows = ["# 规则集目录", "", "按建议匹配顺序排列。香港银行按需启用，区域下载放在国内直连之后。", "",
+        rows = ["# 规则集目录", "", "按建议匹配顺序排列。Binance 优先于 Crypto，两份列表有重叠，合计按文件计数。香港银行按需启用，区域下载放在国内直连之后。", "",
                 "| 规则集 | 规则数 |", "| --- | ---: |"]
         rows.extend(f"| [{name}.list]({name}.list) | {len(result[name])} |" for name in order)
         rows.append(f"| **合计** | **{sum(map(len, result.values()))}** |")
