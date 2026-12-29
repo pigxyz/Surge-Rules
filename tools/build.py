@@ -1,10 +1,11 @@
 """Build Surge RULE-SET files. All inputs are public service rules."""
 from pathlib import Path
+from services import services, supplemental, tlds, base
 import argparse, ipaddress, json, re, subprocess
 
 root = Path(__file__).resolve().parents[1]
 out = root / "lists"
-categories = "AI Finance-US Finance-HK FinTech Broker Binance Crypto Download Download-GitHub Download-Regional WiFi-Calling Direct-CN".split()
+categories = "AI Finance-US Finance-HK FinTech Broker Binance Crypto Download Download-GitHub Download-Regional WiFi-Calling Direct-CN Google Twitter Dropbox LINE".split()
 sources = json.loads((root / "sources.json").read_text())
 # Avoid shared endpoints, broad keywords and cross-category conflicts.
 skip = {"Broker": {"schwabbank.com", "shortconn.im.qcloud.com", "shortconnv6.im.qcloud.com",
@@ -23,12 +24,15 @@ def parse(raw, name, upstream=False):
         value = value.lower()
         if kind == "IP-CIDR":
             net = ipaddress.ip_network(value)
-            if net.version != 4 or not net.is_global or net.prefixlen < 16 or cols[2:] not in ([], ["no-resolve"]):
+            if net.version != 4 or not net.is_global or net.prefixlen < (15 if name=="Google" and value in {"142.250.0.0/15","192.178.0.0/15"} else 16) or cols[2:] not in ([], ["no-resolve"]):
                 raise ValueError("Review IP range in " + name)
             line = f"IP-CIDR,{net},no-resolve"
         elif upstream and name == "AI" and kind == "DOMAIN-KEYWORD" and value in ("colab","developerprofiles","generativelanguage"):
             continue
         elif kind in ("DOMAIN","DOMAIN-SUFFIX") and len(cols)==2:
+            if name=="Google" and kind=="DOMAIN-SUFFIX" and (value in tlds or value=="xn--p8j9a0d9c9a.xn--q9jyb4c"):
+                rows.append(kind+","+value)
+                continue
             if not re.fullmatch(r"(?:[a-z0-9][a-z0-9_-]{0,62}\.)+[a-z]{2,63}",value) or value.endswith((".local",".internal",".lan",".invalid")):
                 raise ValueError("Invalid hostname in " + name)
             if upstream and value in skip.get(name,set()):
@@ -65,8 +69,12 @@ def build(refresh):
             rules = manual.copy()
             for url in sources.get(name,[]):
                 rules += parse(fetch(url),name,True)
+            if name in services:
+                used={row.split(",")[1] for earlier in result.values() for row in earlier}
+                extra=supplemental(name,manual,used)
+                rules+=parse("\n".join(extra),name,True)
             rules = list(dict.fromkeys(rules))
-            if name in sources and file.exists():
+            if (name in sources or name in services) and file.exists():
                 old = set(parse(file.read_text(),name))
                 if len(old-set(rules))>max(3,len(old)//5) or len(set(rules)-old)>max(12,len(old)//3):
                     raise ValueError("Large upstream change, review " + name)
@@ -75,6 +83,14 @@ def build(refresh):
         if len(set(rules))!=len(rules) or not set(manual)<=set(rules):
             raise ValueError("Duplicates or missing local entries in "+name)
         result[name]=rules
+    seen=[]
+    for group,lines in result.items():
+        for row in lines:
+            if row.startswith("IP-CIDR,"):
+                net=ipaddress.ip_network(row.split(",")[1])
+                if any(net.overlaps(n) and (group in services or g in services) for n,g in seen):
+                    raise ValueError("Overlapping network: "+row)
+                seen.append((net,group))
     owners={}
     for name, rules in result.items():
         for line in rules:
@@ -84,7 +100,8 @@ def build(refresh):
             owners[value]=name
     # A child override must precede a parent rule in another file.
     order = ["Download", "AI", "Download-GitHub", "Finance-US", "Finance-HK", "FinTech",
-             "Broker", "Binance", "Crypto", "WiFi-Calling", "Direct-CN", "Download-Regional"]
+             "Broker", "Binance", "Crypto", "WiFi-Calling", "Direct-CN", "Download-Regional",
+             "Google", "Twitter", "Dropbox", "LINE"]
     for name, rules in result.items():
         for line in rules:
             kind, value = line.split(",")[:2]
@@ -100,6 +117,9 @@ def build(refresh):
     expected.update(dict.fromkeys(("icbcasia.com antbank.hk antbank.mo bankcomm.com.mo "
                                    "bankcomm.com.tw alipay.hk wechatpay.com.hk").split(), "Finance-HK"))
     expected.update(dict.fromkeys("binance.com binance.info bnbchain.org appsflayer.com www.qa1fdg.net".split(), "Binance"))
+    expected.update({"google.com":"Google","googleapis.com":"Google","x.com":"Twitter",
+                     "twitter.com":"Twitter","github.com":"Download-GitHub","ghcr.io":"Download-GitHub",
+                     "githubcopilot.com":"AI","dropbox.com":"Dropbox","line.me":"LINE"})
     for host,name in expected.items():
         if owners.get(host)!=name:
             raise ValueError("Missing mapping for "+host)
@@ -107,6 +127,10 @@ def build(refresh):
         print(name,len(rules))
         if refresh:
             header = "# "+name+" | Generated by tools/build.py\n"
+            if name in services:
+                header+="# Adapted from "+base+services[name]+".list (see licenses/MetaCubeX.txt)\n"
+                if name=="Download-GitHub":
+                    header+="# GitHub public endpoints https://api.github.com/meta\n"
             for url in sources.get(name,[]):
                 header+="# Adapted from "+url+" (see licenses/)\n"
             (out/(name+".list")).write_text(header+"\n".join(rules)+"\n")
@@ -122,3 +146,5 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--refresh",action="store_true")
     build(cli.parse_args().refresh)
+    from check_services import check
+    check()

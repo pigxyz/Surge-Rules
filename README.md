@@ -35,3 +35,20 @@ GitHub Actions 在北京时间每天 03:27、主分支的输入文件变化或�
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Claude、Anthropic、Gemini、Binance 和 OKX 列表，按 GPL-2.0 保留上游许可。见 licenses/blackmatrix7.txt。上游归档后自动检查可能没有变化。
 
 合并时过滤部分共享域名和宽泛关键词，分开银行与券商规则。来源地址见 sources.json，改动见构建脚本和 Git 历史。域名命中不代表网站可信或账户已验证。
+
+## 按服务订阅
+
+| 服务 | 列表 | 匹配范围 |
+|---|---|---|
+| Google | [Google.list](lists/Google.list) | Google 服务域名与审核过的 IPv4 前缀 |
+| GitHub | [Download-GitHub.list](lists/Download-GitHub.list) | 网站、Git、API、Pages、Packages 及下载附件 |
+| X | [Twitter.list](lists/Twitter.list) | x.com、Twitter、媒体域名和网络地址 |
+| Dropbox | [Dropbox.list](lists/Dropbox.list) | 文件同步、静态资源、共享文件及关联产品 |
+| LINE | [LINE.list](lists/LINE.list) | LINE 应用、CDN 和服务网络 |
+
+建议先匹配既有的直连例外、AI、YouTube 和 X 媒体等专用规则，再引入相关综合列表。GitHub Copilot 的专用域名在 AI.list 中，npm 的主域名在 Download.list 中。IP 规则带 no-resolve，只在有地址可供判断时匹配。列表不包含 IPv6，按需单独处理。
+
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite/classical) 提供五类域名数据。转换、去重、过滤共享后缀和跨组冲突的逻辑在 [tools/services.py](tools/services.py)。生成的对应服务规则按 [GPL-3.0](licenses/MetaCubeX.txt) 保留来源和许可。Google 媒体正则由父域覆盖，GitHub 构建产物主机按编号 0 到 19 展开。
+- [GitHub Meta](https://api.github.com/meta) 提供网站、Git、API、Pages 和 Packages 的 IPv4 范围，构建时刷新。避免收录 Actions 运行器和整个云平台。Copilot 与其他服务可能共用网络，优先使用域名分流。
+- Google 的审核范围交叉核对 [goog.json](https://www.gstatic.com/ipranges/goog.json)、[cloud.json](https://www.gstatic.com/ipranges/cloud.json) 和公开路由。每次构建重新检查已选前缀，不包含公共 DNS 网段。其他静态 IPv4 数据根据 [RIPEstat](https://stat.ripe.net/) 对照 AS13414、AS35995、AS63179、AS19679、AS38631 的公告，由维护者复核后更新 src。名单不能证明单个 IP 上只有一个服务。
+- 保留已使用的服务域名，参考 [Dropbox 官方域名](https://help.dropbox.com/security/official-domains) 和 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) 历史清单。未采用覆盖其他平台的宽泛关键词。使用 `python3 tools/check_services.py` 可单独复核服务边界。

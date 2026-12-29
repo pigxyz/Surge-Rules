@@ -78,6 +78,8 @@ DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grokipedia.com
 DOMAIN,generativelanguage.googleapis.com
 DOMAIN,colab.research.google.com
+DOMAIN,copilot-telemetry-service.githubusercontent.com
+DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN,servd-anthropic-website.b-cdn.net

@@ -5,8 +5,8 @@
 | 规则集 | 规则数 |
 | --- | ---: |
 | [Download.list](Download.list) | 25 |
-| [AI.list](AI.list) | 88 |
-| [Download-GitHub.list](Download-GitHub.list) | 4 |
+| [AI.list](AI.list) | 90 |
+| [Download-GitHub.list](Download-GitHub.list) | 205 |
 | [Finance-US.list](Finance-US.list) | 30 |
 | [Finance-HK.list](Finance-HK.list) | 15 |
 | [FinTech.list](FinTech.list) | 14 |
@@ -16,4 +16,8 @@
 | [WiFi-Calling.list](WiFi-Calling.list) | 5 |
 | [Direct-CN.list](Direct-CN.list) | 18 |
 | [Download-Regional.list](Download-Regional.list) | 31 |
-| **合计** | **522** |
+| [Google.list](Google.list) | 1068 |
+| [Twitter.list](Twitter.list) | 43 |
+| [Dropbox.list](Dropbox.list) | 29 |
+| [LINE.list](LINE.list) | 33 |
+| **合计** | **1898** |

@@ -1,0 +1,12 @@
+# Reviewed service entries and public IPv4 networks. See README.
+DOMAIN-SUFFIX,db.tt
+DOMAIN-SUFFIX,dropbox-dns.com
+DOMAIN-SUFFIX,dropbox.com
+DOMAIN-SUFFIX,dropboxapi.com
+DOMAIN-SUFFIX,dropboxcaptcha.com
+DOMAIN-SUFFIX,dropboxstatic.com
+DOMAIN-SUFFIX,dropboxusercontent.com
+IP-CIDR,45.58.64.0/20,no-resolve
+IP-CIDR,108.160.160.0/20,no-resolve
+IP-CIDR,162.125.0.0/16,no-resolve
+IP-CIDR,185.45.8.0/22,no-resolve
