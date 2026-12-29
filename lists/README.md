@@ -4,7 +4,7 @@
 
 | 规则集 | 规则数 |
 | --- | ---: |
-| [Binance.list](Binance.list) | 69 |
+| [Binance.list](Binance.list) | 76 |
 | [Direct-CN.list](Direct-CN.list) | 18 |
 | [Crypto.list](Crypto.list) | 83 |
 | [Download.list](Download.list) | 25 |
@@ -36,4 +36,4 @@
 | [Whatsapp.list](Whatsapp.list) | 8 |
 | [YouTube.list](YouTube.list) | 205 |
 | [Apple_All_No_Resolve.list](Apple_All_No_Resolve.list) | 195 |
-| **合计** | **3850** |
+| **合计** | **3857** |
