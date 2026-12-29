@@ -95,6 +95,9 @@ DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,heygen.com
 DOMAIN-SUFFIX,pika.art
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,pixpix.com
+DOMAIN-SUFFIX,pixpix.media
 DOMAIN-SUFFIX,runwayml.com
 DOMAIN-SUFFIX,character.ai
 DOMAIN-SUFFIX,mistral.ai
