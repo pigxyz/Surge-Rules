@@ -8,7 +8,7 @@
 | [Direct-CN.list](Direct-CN.list) | 18 |
 | [Crypto.list](Crypto.list) | 83 |
 | [Download.list](Download.list) | 25 |
-| [AI.list](AI.list) | 1020 |
+| [AI.list](AI.list) | 1021 |
 | [Download-GitHub.list](Download-GitHub.list) | 205 |
 | [Finance-US.list](Finance-US.list) | 30 |
 | [Finance-HK.list](Finance-HK.list) | 23 |
@@ -17,7 +17,7 @@
 | [WiFi-Calling.list](WiFi-Calling.list) | 5 |
 | [Download-Regional.list](Download-Regional.list) | 31 |
 | [Google.list](Google.list) | 1064 |
-| [Twitter.list](Twitter.list) | 43 |
+| [Twitter.list](Twitter.list) | 44 |
 | [Dropbox.list](Dropbox.list) | 29 |
 | [LINE.list](LINE.list) | 33 |
 | [SteamCN.list](SteamCN.list) | 22 |
@@ -36,4 +36,4 @@
 | [Whatsapp.list](Whatsapp.list) | 8 |
 | [YouTube.list](YouTube.list) | 205 |
 | [Apple_All_No_Resolve.list](Apple_All_No_Resolve.list) | 195 |
-| **合计** | **3857** |
+| **合计** | **3859** |
