@@ -16,7 +16,7 @@
 | [Broker.list](Broker.list) | 200 |
 | [WiFi-Calling.list](WiFi-Calling.list) | 5 |
 | [Download-Regional.list](Download-Regional.list) | 31 |
-| [Google.list](Google.list) | 1064 |
+| [Google.list](Google.list) | 1066 |
 | [Twitter.list](Twitter.list) | 44 |
 | [Dropbox.list](Dropbox.list) | 29 |
 | [LINE.list](LINE.list) | 33 |
@@ -36,4 +36,4 @@
 | [Whatsapp.list](Whatsapp.list) | 8 |
 | [YouTube.list](YouTube.list) | 205 |
 | [Apple_All_No_Resolve.list](Apple_All_No_Resolve.list) | 195 |
-| **合计** | **3859** |
+| **合计** | **3861** |
